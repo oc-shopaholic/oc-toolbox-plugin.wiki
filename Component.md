@@ -1,4 +1,4 @@
-# Компоненты
+# Components
 
   1. [Pagination](https://github.com/lovata/oc-toolbox-plugin/wiki/Component#Pagination)
 
