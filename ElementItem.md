@@ -1,40 +1,38 @@
-Класс предоставляет гибкий инструмент для кеширования данный одного элемента модели. Данные модели кешируются как массив
-данных. При работе с объектом класса ElementItem, доступ к закешированному массиву данных возможен через обращене к свойствам
-объекта ($obItem->id, $obItem->name).
+The class provides a flexible tool for single element data caching. The model data is cached as a data array. While working with an object of the ElementItem class the cached data arrray could be accessed through the object's properties ($obItem->id, $obItem->name).
 
-## Список методов:
+## Method List:
 ### make($iElementID, $obElement = null)
-  * iElementID - ID элемента модели
-  * obElement - объект модели, необязательный параметр
+  * iElementID - model element ID
+  * obElement - model object, optional parameter
 
-Статический метод, необходим для инициализации нового объекта класса ElementItem. Массив данных элемента берется из кеша.
+Static method used to intialize a new object of the ElementItem class. the element's data array is obtained from cache.
 ```php
     $obItem = ElementItem::make(1);
     echo $obItem->id;
 ```
 
 ### makeNoCache($iElementID, $obElement = null)
-  * iElementID - ID элемента модели
-  * obElement - объект модели, необязательный параметр
+  * iElementID - model element ID
+  * obElement - model object, optional parameter
 
-Статический метод, необходим для инициализации нового объекта класса ElementItem.
-Массив данных элемента формируется из объекта модели, без использования кеша.
+Static method used to intialize a new object of the ElementItem class.
+Element's data array is created from the model's object without using cache.
 ```php
     $obItem = ElementItem::makeNoCache(1);
     echo $obItem->id;
 ```
 
 ### clearCache($iElementID)
-  * iElementID - ID элемента модели
+  * iElementID - model element ID
 
-Статический метод для очистки кеша элемента.
+Static method for clearing an element's cache.
 ```php
     ElementItem::clearCache(1);
 ```
 
 ### isEmpty()
 
-Метод возвращает true, если **не удалось** получить данные элемента из кеша или объекта.
+Method returns true, if you **failed** to obtain the element's data from an object or cache.
 ```php
     $obItem = ElementItem::make(10);
     if($obItem->isEmpty()) {
@@ -44,7 +42,7 @@
 
 ### isNotEmpty()
 
-Метод возвращает true, если удалось получить данные элемента из кеша или объекта.
+Method returns true, if you successfully obtained the element's data from an object or cache.
 ```php
     $obItem = ElementItem::make(10);
     if($obItem->isNotEmpty()) {
@@ -54,7 +52,7 @@
 
 ### toArray()
 
-Метод возвращает массив данных элемента.
+Method returns an array of the elements data.
 ```php
     $obItem = ElementItem::make(10);
     return $obItem->toArray();
@@ -62,7 +60,7 @@
 
 ### toJSON()
 
-Метод возвращает JSON строку массива данных элемента.
+Method returns a JSON string of the elements data array.
 ```php
     $obItem = ElementItem::make(10);
     return $obItem->toJSON();
@@ -70,7 +68,7 @@
 
 ### getObject()
 
-Метод возвращает объект модели.
+Method returns the model's object.
 ```php
     $obItem = ElementItem::make(10);
     $obModel = $obItem->getObject();
