@@ -4,7 +4,7 @@
 
 ## Pagination
 The component is used to retrieve a list of pagination buttons. The Component provides adaptable settings for editing the pagination pages. The component uses [oc-pagination](https://github.com/kharanenka/oc-pagination).
-## Список методов
+## Method List
 ### getPageFromRequest()
 The method getPageFromRequest() allows you to retrieve the current page number if you send the page number as a parameter with the ‘page’ key.
 ### getCountPerPage()
