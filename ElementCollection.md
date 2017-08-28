@@ -1,17 +1,16 @@
-Класс предоставляет гибкий инструмент для работы с закешированными списками элементов модели.
-
-## Список методов:
+The class provides a flexible tool for working with cached lists of model elements.
+## Method List:
 ### make($arElementIDList = [])
-  * arElementIDList - начальный массив ID элементов, необязательный параметр
+  * arElementIDList - initial element ID array, optional parameter
 
-Статический метод, необходим для инициализации нового объекта класса ElementCollection.
+Static method, used to intialize a new object of the ElementCollection class.
 ```php
     $obList = ElementCollection::make([1, 2, 10, 15]);
 ```
 
 ### isEmpty()
 
-Метод возвращает true, если список элементов **пуст**.
+Method returns true if the element list **is empty**.
 ```php
     $obList = ElementCollection::make([1, 2, 10, 15]);
     if($obList->isEmpty()) {
@@ -21,7 +20,7 @@
 
 ### isNotEmpty()
 
-Метод возвращает true, если список элементов **не пуст**.
+The method returns true if the element list **is not empty**.
 ```php
     $obList = ElementCollection::make([1, 2, 10, 15]);
     if($obList->isNotEmpty()) {
@@ -31,16 +30,16 @@
 
 ### getIDList()
 
-Метод возвращает массив ID элементов.
+Method returns an array of element IDs.
 ```php
     $obList = ElementCollection::make([1, 2, 10, 15]);
     return $obList->getIDList();
 ```
 
 ### has($iElementID)
-  * iElementID - ID элемента
+  * iElementID - element ID
 
-Метод возвращает true, если коллекция содержит элемент с ID = $iElementID.
+Method returns true, if the collection contains the element with ID = $iElementID.
 ```php
     $obList = ElementCollection::make([1, 2, 10, 15]);
     if($obList->has(10)) {
@@ -49,9 +48,9 @@
 ```
 
 ### find($iElementID)
-  * iElementID - ID элемента
+  * iElementID - element ID
 
-Метод возвращает объект ElementItem с ID = $iElementID.
+Method returns an object ElementItem with ID = $iElementID.
 ```php
     $obList = ElementCollection::make([1, 2, 10, 15]);
     return $obList->find(10);
@@ -59,7 +58,7 @@
 
 ### clear()
 
-Метод очищает коллекцию.
+Method clears the collection.
 ```php
     $obList = ElementCollection::make([1, 2, 10, 15]);
     $obList->clear();
@@ -67,16 +66,16 @@
 
 ### count()
 
-Метод возвращает количетсво элементов коллекции.
+Method returns the amount of elements in a collection.
 ```php
     $obList = ElementCollection::make([1, 2, 10, 15]);
     return $obList->count();
 ``````
 
 ### intersect($arElementIDList)
- * $arElementIDList - список ID элементов для объеденения
+ * $arElementIDList - list of element IDs for intersection
 
-Метод применяет функцию array_intersect() для коллекции и массива ID элементов $arElementIDList.
+Method applies  the array_intersect() function to the collection and the array of element IDs $arElementIDList.
 ```php
    $obList = ElementCollection::make([1, 2, 10, 15]);
    
@@ -85,9 +84,9 @@
 ```
 
 ### merge($arElementIDList)
- * $arElementIDList - список ID элементов для объеденения
+ * $arElementIDList - list of element IDs to merge
 
-Метод применяет функцию array_merge() для коллекции и массива ID элементов $arElementIDList.
+Method applies array_merge() function to the collection and the array of element IDs $arElementIDList.
 ```php
    $obList = ElementCollection::make([1, 2, 10, 15]);
    
@@ -97,7 +96,7 @@
 
 ### all()
 
-Метод возвращает массив объектов ElementItem, для всех элементов коллекции.
+Method returns an array of objects ElementItem, for all the elements in a collection.
 ```php
    $obList = ElementCollection::make([1, 2, 10, 15]);
    
@@ -106,47 +105,47 @@
 ```
 
 ### skip($iCount)
-  * $iCount - количество элементов, которе необходимо пропустить
+  * $iCount - number of elements to skip 
 
-Метод используется вместе с методом take(), для задания количества элементов, которе необходимо пропустить.
+Method is used in combination with the take() method to specify the amount of elements needed to be skipped
 ```php
    $obList = ElementCollection::make([1, 2, 10, 15]);
    return $obList->skip(2)->take(1);
 ```
 
 ### take($iCount = 0)
-  * $iCount - количество элементов, которе необходимо получить
+  * $iCount - number of elements to be obtained.
 
-Метод возвращает массив объектов ElementItem. Количество полученных элементов = $iCount, начиная с позиции, заданной в методе skip().
-Если передать $iCount = 0, то будут получены все элементы, начиная с позиции, заданной в методе skip().
+Method returns an array of ElementItem objects. number of obtained elements = $iCount starting from the position specified in the skip() method.
+if you send $iCount = 0, you will obtain all elements starting from the position specified in the skip() method.
 ```php
    $obList = ElementCollection::make([1, 2, 10, 15]);
    return $obList->skip(2)->take(1);
 ```
 
 ### exclude($iElementID)
-  * $iElementID - ID элемента
+  * $iElementID - element ID
 
-Метод удаляет из коллекции элемент с ID = $iElementID
+Method excludes the element with ID = $iElementID from the collection.
 ```php
    $obList = ElementCollection::make([1, 2, 10, 15]);
    $obList->exclude(2);
 ```
 
 ### random($iCount)
-  * $iCount - количество получаемых элементов
+  * $iCount - number of elements generated
 
-Метод возвращает массив случайны объектов ElementItem.
+Method returns an array of random ElementItem objects.
 ```php
    $obList = ElementCollection::make([1, 2, 10, 15]);
    return $obList->random(2);
 ```
 
 ### page($iPage, $iElementOnPage = 10)
-  * $iPage - номер текущей страницы
-  * $iElementOnPage - количество элементов на странице
+  * $iPage - current page number
+  * $iElementOnPage - number of elements on the page
 
-Метод возвращает массив объектов ElementItem, для страницы $iPage
+Method returns an array of ElementItem objects for the $iPage page.
 ```php
    $obList = ElementCollection::make([1, 2, 10, 15]);
    return $obList->page(2, 10);
@@ -154,7 +153,7 @@
 
 ### first()
 
-Метод возвращает первый объект ElementItem в коллекции.
+Method returns the first ElementItem object in a collection.
 ```php
    $obList = ElementCollection::make([1, 2, 10, 15]);
    return $obList->first();
@@ -162,7 +161,7 @@
 
 ### last()
 
-Метод возвращает последний объект ElementItem в коллекции.
+Method returns the last ElementItem object in a collection.
 ```php
    $obList = ElementCollection::make([1, 2, 10, 15]);
    return $obList->last();
@@ -170,7 +169,7 @@
 
 ### shift()
 
-Метод возвращает первый объект ElementItem в коллекции и удаляет его из коллекции.
+Method returns the first ElementItem object in a collection and excludes it from the collection
 ```php
    $obList = ElementCollection::make([1, 2, 10, 15]);
    return $obList->shift();
@@ -178,16 +177,16 @@
 
 ### pop()
 
-Метод возвращает последний объект ElementItem в коллекции и удаляет его из коллекции.
+Method returns the first ElementItem object in a collection and excludes it from the collection.
 ```php
    $obList = ElementCollection::make([1, 2, 10, 15]);
    return $obList->shift();
 ```
 
 ### save($sKey)/saved($sKey)
-  * $sKey - ключ для сохранения состояния коллекции
+  * $sKey - collection state key to save
 
-Метод сохраняет в памяти состояние коллекции для повторного получения этого состояния.
+Method saves the state of a collection for it to be obtained later.
 ```php
    $obList = ElementCollection::make([1, 2, 10, 15]);
    $obList->save('my_key');
@@ -201,7 +200,7 @@
 
 ### debug()
 
-Метод позволяет устанавливать break point при использовании xDebug, в случае вызова методов коллекции в Twig шаблонах.
+Method allows to set a break point while using xDebug in the case of calling collection methods in Twig templates.
 ```php
    $obList = ElementCollection::make([1, 2, 10, 15]);
    $obList->skip(2)->debug()->take(2);
