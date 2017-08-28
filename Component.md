@@ -3,18 +3,16 @@
   1. [Pagination](https://github.com/lovata/oc-toolbox-plugin/wiki/Component#Pagination)
 
 ## Pagination
-Компонент предназначен для получения списка кнопок пагинации.
-Компонент предоставляет гибкие настройки для формирования кнопок пагинации.
-Компонент использует пакет [oc-pagination](https://github.com/kharanenka/oc-pagination).
+The component is used to retrieve a list of pagination buttons. The Component provides adaptable settings for editing the pagination pages. The component uses [oc-pagination](https://github.com/kharanenka/oc-pagination).
 ## Список методов
 ### getPageFromRequest()
-Метод getPageFromRequest() позволяет получить текущий номер страницы, если вы передаете номер страницы как параметр в запросе с ключом 'page'.
+The method getPageFromRequest() allows you to retrieve the current page number if you send the page number as a parameter with the ‘page’ key.
 ### getCountPerPage()
-Метод getCountPerPage позволяет получить количество элементов на странице из настроек компонента.
+The getCountPerPage method allows you to retrieve the number of elements on a page listed in the components settings.
 ### getMaxPage($iCount)
-  * **iCount** - максимальное количество элементов
+  * **iCount** - the maximum amount of elements
 
-Метод getMaxPage позволяет получить номер последней страницы. Используется для отображения кнопки "Показать еще".
+The method getMaxPage allows you to retrieve the number of the last page. It is used to display the “Show More” button.
 ```twig
 {% set iPage = Pagination.getPageFromRequest() %}
 {% set iCount = ElementList.count() %}
@@ -25,11 +23,11 @@
 {% endif %}
 ```
 ### get($iPage, $iCount)
-  * **iPage** - номерт текущей страницы
-  * **iCount** - максимальное количество элементов
+  * **iPage** - the current page number
+  * **iCount** - the maximum amount of elements
 
-Метод get позволяет получить массив с данными, для вывода кнопок пагинации.
-[Пример](https://github.com/kharanenka/oc-pagination) массива данных.
+The method get allows you to retrieve the data array required to display the navigation buttons.
+[data array example](https://github.com/kharanenka/oc-pagination).
 ```twig
 {% set iPage = Pagination.getPageFromRequest() %}
 {% set iCount = ElementList.count() %}
