@@ -20,7 +20,7 @@ Method returns true if the element list **is empty**.
 
 ### isNotEmpty()
 
-The method returns true if the element list **is not empty**.
+The method returns true if the element list **isn't empty**.
 ```php
     $obList = ElementCollection::make([1, 2, 10, 15]);
     if($obList->isNotEmpty()) {
