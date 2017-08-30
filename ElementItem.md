@@ -1,11 +1,13 @@
-The class provides a flexible tool for single element data caching. The model data is cached as a data array. While working with an object of the ElementItem class the cached data arrray could be accessed through the object's properties ($obItem->id, $obItem->name).
+The class provides a flexible tool for single element data caching.
+The model data is cached as a data array.
+While working with an object of the ElementItem class the cached data array could be accessed through the object's properties ($obItem->id, $obItem->name).
 
 ## Method List:
 ### make($iElementID, $obElement = null)
   * iElementID - model element ID
   * obElement - model object, optional parameter
 
-Static method used to intialize a new object of the ElementItem class. the element's data array is obtained from cache.
+Static method used to create a new object of the ElementItem class. The element's data array is obtained from cache.
 ```php
     $obItem = ElementItem::make(1);
     echo $obItem->id;
@@ -15,7 +17,7 @@ Static method used to intialize a new object of the ElementItem class. the eleme
   * iElementID - model element ID
   * obElement - model object, optional parameter
 
-Static method used to intialize a new object of the ElementItem class.
+Static method used to create a new object of the ElementItem class.
 Element's data array is created from the model's object without using cache.
 ```php
     $obItem = ElementItem::makeNoCache(1);

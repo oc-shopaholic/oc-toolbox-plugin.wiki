@@ -1,16 +1,17 @@
 The class provides a flexible tool for working with cached lists of model elements.
+
 ## Method List:
 ### make($arElementIDList = [])
-  * arElementIDList - initial element ID array, optional parameter
+  * arElementIDList - array of element ID
 
-Static method, used to intialize a new object of the ElementCollection class.
+Static method. Used to create a new object of the ElementCollection class.
 ```php
     $obList = ElementCollection::make([1, 2, 10, 15]);
 ```
 
 ### isEmpty()
 
-Method returns true if the element list **is empty**.
+Method returns true, if the element list **is empty**.
 ```php
     $obList = ElementCollection::make([1, 2, 10, 15]);
     if($obList->isEmpty()) {
@@ -20,7 +21,7 @@ Method returns true if the element list **is empty**.
 
 ### isNotEmpty()
 
-The method returns true if the element list **isn't empty**.
+The method returns true, if the element list **isn't empty**.
 ```php
     $obList = ElementCollection::make([1, 2, 10, 15]);
     if($obList->isNotEmpty()) {
@@ -66,7 +67,7 @@ Method clears the collection.
 
 ### count()
 
-Method returns the amount of elements in a collection.
+Method returns the count of elements in a collection.
 ```php
     $obList = ElementCollection::make([1, 2, 10, 15]);
     return $obList->count();
@@ -75,7 +76,7 @@ Method returns the amount of elements in a collection.
 ### intersect($arElementIDList)
  * $arElementIDList - list of element IDs for intersection
 
-Method applies  the array_intersect() function to the collection and the array of element IDs $arElementIDList.
+Method applies the array_intersect() function to the collection and the array of element IDs $arElementIDList.
 ```php
    $obList = ElementCollection::make([1, 2, 10, 15]);
    
@@ -105,19 +106,19 @@ Method returns an array of objects ElementItem, for all the elements in a collec
 ```
 
 ### skip($iCount)
-  * $iCount - number of elements to skip 
+  * $iCount - count of elements to skip 
 
-Method is used in combination with the take() method to specify the amount of elements needed to be skipped
+Method is used in combination with the take() method to specify the count of elements needed to be skipped.
 ```php
    $obList = ElementCollection::make([1, 2, 10, 15]);
    return $obList->skip(2)->take(1);
 ```
 
 ### take($iCount = 0)
-  * $iCount - number of elements to be obtained.
+  * $iCount - count of elements to be get
 
-Method returns an array of ElementItem objects. number of obtained elements = $iCount starting from the position specified in the skip() method.
-if you send $iCount = 0, you will obtain all elements starting from the position specified in the skip() method.
+Method returns an array of ElementItem objects. Count of elements = $iCount, starting from the position specified in the skip() method.
+If you send $iCount = 0, you will obtain all elements, starting from the position specified in the skip() method.
 ```php
    $obList = ElementCollection::make([1, 2, 10, 15]);
    return $obList->skip(2)->take(1);
@@ -133,7 +134,7 @@ Method excludes the element with ID = $iElementID from the collection.
 ```
 
 ### random($iCount)
-  * $iCount - number of elements generated
+  * $iCount - count of elements generated
 
 Method returns an array of random ElementItem objects.
 ```php
@@ -143,7 +144,7 @@ Method returns an array of random ElementItem objects.
 
 ### page($iPage, $iElementOnPage = 10)
   * $iPage - current page number
-  * $iElementOnPage - number of elements on the page
+  * $iElementOnPage - count of elements on the page
 
 Method returns an array of ElementItem objects for the $iPage page.
 ```php
@@ -195,7 +196,7 @@ Method saves the state of a collection for it to be obtained later.
    
    $obSavedList = ElementCollection::make()->saved('my_key');
    
-   //result: $obSavedList == $obList
+   //result: $obSavedList == clone $obList
 ```
 
 ### debug()
