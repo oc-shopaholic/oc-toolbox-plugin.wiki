@@ -5,6 +5,8 @@
 A set of third-party dependencies for the plugins by [LOVATA](https://lovata.com) for October CMS.
 Plugin include tools for caching of single element data ([ElementItem](https://github.com/lovata/oc-toolbox-plugin/wiki/ElementItem) class)
 and working with cached lists of model elements ([ElementCollection](https://github.com/lovata/oc-toolbox-plugin/wiki/ElementCollection) class).
+Plugin has [Pagination](https://github.com/lovata/oc-toolbox-plugin/wiki/Components#pagination) component. It's universal
+component for render pagination buttons.
 
 ### Package list
 
