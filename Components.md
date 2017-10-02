@@ -27,6 +27,21 @@ The method allows you to get the number of the last page. It is used to display 
     <a>Show more</a>
 {% endif %}
 ```
+
+### getCountForNextPage($iPage, $iCount)
+  * **iPage** - the current page number
+  * **iCount** - available count of elements
+
+The method allows you to get the count of elements for next page. It is used to display the “Show More” button.
+```twig
+{% set iPage = Pagination.getPageFromRequest() %}
+{% set iCount = ElementCollection.make().active().count() %}
+{% set iNextPageCount = Pagination.getCountForNextPage(iPage, iCount) %}
+
+{% if iNextPageCount > 0 %}
+    <a>Show more</a>
+{% endif %}
+```
 ### get($iPage, $iCount)
   * **iPage** - the current page number
   * **iCount** - available count of elements
