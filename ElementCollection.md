@@ -181,7 +181,23 @@ Method returns the first ElementItem object in a collection and excludes it from
 Method returns the first ElementItem object in a collection and excludes it from the collection.
 ```php
    $obList = ElementCollection::make([1, 2, 10, 15]);
-   return $obList->shift();
+   return $obList->pop();
+```
+
+### pluck($sFieldName)
+
+Method returns array of the values for a given field name.
+```php
+   $obList = ElementCollection::make([1, 2, 10, 15]);
+   return $obList->pluck('name');
+```
+
+### implode($sFieldName, $sDelimiter = ', ')
+
+Method returns array of the values for a given field name and applies **implode** function to array.
+```php
+   $obList = ElementCollection::make([1, 2, 10, 15]);
+   return $obList->implode('name', '-');
 ```
 
 ### save($sKey)/saved($sKey)
