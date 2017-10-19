@@ -95,6 +95,17 @@ Method applies array_merge() function to the collection and the array of element
    $obList->merge($arElementIDList);
 ```
 
+### diff($arElementIDList)
+ * $arElementIDList - list of element IDs
+
+Method applies array_diff() function to the collection and the array of element IDs $arElementIDList.
+```php
+   $obList = ElementCollection::make([1, 2, 10, 15]);
+   
+   $arElementIDList = [2,14,18];
+   $obList->diff($arElementIDList);
+```
+
 ### all()
 
 Method returns an array of objects ElementItem, for all the elements in a collection.
@@ -176,12 +187,28 @@ Method returns the first ElementItem object in a collection and excludes it from
    return $obList->shift();
 ```
 
+### unshift($iElementID)
+
+Method adds element to the beginning of collection
+```php
+   $obList = ElementCollection::make([1, 2, 10, 15]);
+   $obList->unshift(4);
+```
+
 ### pop()
 
 Method returns the first ElementItem object in a collection and excludes it from the collection.
 ```php
    $obList = ElementCollection::make([1, 2, 10, 15]);
    return $obList->pop();
+```
+
+### push($iElementID)
+
+Method adds element to the end of collection
+```php
+   $obList = ElementCollection::make([1, 2, 10, 15]);
+   $obList->push(4);
 ```
 
 ### pluck($sFieldName)
