@@ -75,3 +75,25 @@ Method returns the model's object.
     $obItem = ElementItem::make(10);
     $obModel = $obItem->getObject();
 ```
+
+## Extending
+
+You can add methods and properties in item class with [extending constructors](http://octobercms.com/docs/services/behaviors#constructor-extension).
+
+You can add fields to cached data array.
+You need add dynamic method in item class and add method name in $arExtendResult item property.
+
+**Example**
+```php
+
+ElementItem::extend(function($obItem) {
+     
+     $obItem->arExtendResult[] = 'my_property';
+             
+     $obItem->addDynamicMethod('addMyProperty', function() use ($obItem) {
+
+         $obModel = $obItem->getObject();
+         $obItem->setAttribute('my_property', $obModel->my_property);
+     });
+});
+```

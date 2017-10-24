@@ -249,3 +249,18 @@ Method allows to set a break point while using xDebug in the case of calling col
    $obList = ElementCollection::make([1, 2, 10, 15]);
    $obList->skip(2)->debug()->take(2);
 ```
+
+## Extending
+
+You can add methods and properties in item class with [extending constructors](http://octobercms.com/docs/services/behaviors#constructor-extension).
+
+**Example**
+```php
+
+ElementCollection::extend(function($obCollection) {
+             
+     $obCollection->addDynamicMethod('my_method', function($arElementIDList) use ($obCollection) {
+            return $obCollection->diff($arElementIDList);
+     });
+});
+```
