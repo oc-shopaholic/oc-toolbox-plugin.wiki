@@ -252,7 +252,7 @@ Method allows to set a break point while using xDebug in the case of calling col
 
 ## Extending
 
-You can add methods and properties in item class with [extending constructors](http://octobercms.com/docs/services/behaviors#constructor-extension).
+You can add methods and properties in collection class with [extending constructors](http://octobercms.com/docs/services/behaviors#constructor-extension).
 
 **Example**
 ```php
