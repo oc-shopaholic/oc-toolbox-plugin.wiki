@@ -227,6 +227,44 @@ Method returns array of the values for a given field name and applies **implode*
    return $obList->implode('name', '-');
 ```
 
+### getNearestNext($iElementID, $iCount = 1, $bCyclic = false)
+
+Method returns new collection with next nearest elements.
+```php
+   $obList = ElementCollection::make([1, 2, 10, 15]);
+   
+   //Collection has elements: 10
+   $obNewList = $obList->getNearestNext(2);
+   
+   //Collection has elements: 2,10,15
+   $obNewList = $obList->getNearestNext(1, 3);
+   
+   //Collection has elements: 10,15
+   $obNewList = $obList->getNearestNext(2, 3);
+   
+   //Collection has elements: 10,15,1
+   $obNewList = $obList->getNearestNext(2, 3, true);
+```
+
+### getNearestPrev($iElementID, $iCount = 1, $bCyclic = false)
+
+Method returns new collection with previous nearest elements.
+```php
+   $obList = ElementCollection::make([1, 2, 10, 15]);
+   
+   //Collection has elements: 1
+   $obNewList = $obList->getNearestPrev(2);
+   
+   //Collection has elements: 10,2,1
+   $obNewList = $obList->getNearestPrev(15, 3);
+   
+   //Collection has elements: 2,1
+   $obNewList = $obList->getNearestPrev(10, 3);
+   
+   //Collection has elements: 2,1,15
+   $obNewList = $obList->getNearestPrev(10, 3, true);
+```
+
 ### save($sKey)/saved($sKey)
   * $sKey - collection state key to save
 
