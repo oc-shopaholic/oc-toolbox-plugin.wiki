@@ -102,7 +102,7 @@ You can work with translatable fields without addition methods. The field will t
 ```php
 echo $obElementItem->name;
 ```
-You can use the ** getLangAttribute ** method to get field values for a non-active language.
+You can use the **getLangAttribute** method to get field values for a non-active language.
 ```php
 echo $obElementItem->getLangAttribute( 'name', 'ru');
 ```
