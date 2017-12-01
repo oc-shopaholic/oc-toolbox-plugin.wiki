@@ -85,7 +85,6 @@ You need add dynamic method in item class and add method name in $arExtendResult
 
 **Example**
 ```php
-
 ElementItem::extend(function($obItem) {
      
      $obItem->arExtendResult[] = 'my_property';
@@ -96,4 +95,14 @@ ElementItem::extend(function($obItem) {
          $obItem->setAttribute('my_property', $obModel->my_property);
      });
 });
+```
+## Integration with [Translate](http://octobercms.com/plugin/rainlab-translate) plugin
+
+You can work with translatable fields without addition methods. The field will then contain the active language value.
+```php
+echo $obElementItem->name;
+```
+You can use the ** getLangAttribute ** method to get field values for a non-active language.
+```php
+echo $obElementItem->getLangAttribute( 'name', 'ru');
 ```
