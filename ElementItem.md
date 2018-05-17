@@ -87,7 +87,7 @@ You need add dynamic method in item class and add method name in $arExtendResult
 ```php
 ElementItem::extend(function($obItem) {
      
-     $obItem->arExtendResult[] = 'my_property';
+     $obItem->arExtendResult[] = 'addMyProperty';
              
      $obItem->addDynamicMethod('addMyProperty', function() use ($obItem) {
 
