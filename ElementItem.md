@@ -80,6 +80,15 @@ Method returns the model's object.
 
 You can add methods and properties in item class with [extending constructors](http://octobercms.com/docs/services/behaviors#constructor-extension).
 
+You can add custom fields to $cached array of model class.
+
+**Example**
+```php
+ElementModel::extend(function($obModel) {
+    $obModel->addCachedField(['field_1', 'field_2']);
+});
+```
+
 You can add fields to cached data array.
 You need add dynamic method in item class and add method name in $arExtendResult item property.
 
@@ -96,6 +105,7 @@ ElementItem::extend(function($obItem) {
      });
 });
 ```
+
 ## Integration with [Translate](http://octobercms.com/plugin/rainlab-translate) plugin
 
 You can work with translatable fields without addition methods. The field will then contain the active language value.
