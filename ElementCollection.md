@@ -9,6 +9,14 @@ Static method. Used to create a new object of the ElementCollection class.
     $obList = ElementCollection::make([1, 2, 10, 15]);
 ```
 
+### set($arElementIDList)
+  * arElementIDList - array of element ID
+
+Method allow to set list of element IDs in the collection
+```php
+    $obList = ElementCollection::make()->set([1,2]);
+```
+
 ### isEmpty()
 
 Method returns true, if the element list **is empty**.
