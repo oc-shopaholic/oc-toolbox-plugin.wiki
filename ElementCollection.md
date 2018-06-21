@@ -92,6 +92,17 @@ Method applies the array_intersect() function to the collection and the array of
    $obList->intersect($arElementIDList);
 ```
 
+### applySorting($arElementIDList)
+ * $arElementIDList - list of element IDs for intersection
+
+Method applies the array_intersect() function to the array of element IDs $arElementIDList and the collection.
+```php
+   $obList = ElementCollection::make([1, 2, 10, 15]);
+   
+   $arElementIDList = [2,14,18];
+   $obList->intersect($arElementIDList);
+```
+
 ### merge($arElementIDList)
  * $arElementIDList - list of element IDs to merge
 
