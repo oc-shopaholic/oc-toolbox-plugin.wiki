@@ -12,7 +12,7 @@ The component uses [oc-pagination](https://github.com/kharanenka/oc-pagination) 
 The method allows you to get the current page number, if you send the page number as a request parameter with the ‘page’ key.
 
 ### getCountPerPage()
-The method allows you to get the number of elements on a page from components settings.
+The method allows you to get the number of elements on a page from components settings. You can change the value specified in component settings if you send **"limit"** parameter in request.
 
 ### getMaxPage($iCount)
   * **iCount** - available count of elements
