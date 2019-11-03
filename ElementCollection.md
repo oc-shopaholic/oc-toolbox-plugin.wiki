@@ -100,7 +100,7 @@ Method applies the array_intersect() function to the array of element IDs $arEle
    $obList = ElementCollection::make([1, 2, 10, 15]);
    
    $arElementIDList = [2,14,18];
-   $obList->intersect($arElementIDList);
+   $obList->applySorting($arElementIDList);
 ```
 
 ### merge($arElementIDList)
